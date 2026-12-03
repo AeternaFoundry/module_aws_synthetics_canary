@@ -6,16 +6,17 @@ resource "aws_synthetics_canary" "synthetics_canaries" {
   handler                  = each.value.handler
   name                     = each.value.name
   runtime_version          = each.value.runtime_version
-  delete_lambda            = each.value.delete_lambda
-  failure_retention_period = each.value.failure_retention_period
-  region                   = each.value.region
-  s3_bucket                = each.value.s3_bucket
-  s3_key                   = each.value.s3_key
-  s3_version               = each.value.s3_version
-  start_canary             = each.value.start_canary
-  success_retention_period = each.value.success_retention_period
   tags                     = each.value.tags
+  success_retention_period = each.value.success_retention_period
+  start_canary             = each.value.start_canary
+  s3_version               = each.value.s3_version
+  s3_key                   = each.value.s3_key
+  region                   = each.value.region
   tags_all                 = each.value.tags_all
+  kms_key_arn              = each.value.kms_key_arn
+  failure_retention_period = each.value.failure_retention_period
+  delete_lambda            = each.value.delete_lambda
+  s3_bucket                = each.value.s3_bucket
   zip_file                 = each.value.zip_file
 
   schedule {

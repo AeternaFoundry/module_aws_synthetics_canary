@@ -34,6 +34,10 @@ output "synthetics_canaries_handler" {
   description = "Map of handler values across all synthetics_canaries, keyed the same as var.synthetics_canaries"
   value       = { for k, v in aws_synthetics_canary.synthetics_canaries : k => v.handler if v.handler != null && length(v.handler) > 0 }
 }
+output "synthetics_canaries_kms_key_arn" {
+  description = "Map of kms_key_arn values across all synthetics_canaries, keyed the same as var.synthetics_canaries"
+  value       = { for k, v in aws_synthetics_canary.synthetics_canaries : k => v.kms_key_arn if v.kms_key_arn != null && length(v.kms_key_arn) > 0 }
+}
 output "synthetics_canaries_name" {
   description = "Map of name values across all synthetics_canaries, keyed the same as var.synthetics_canaries"
   value       = { for k, v in aws_synthetics_canary.synthetics_canaries : k => v.name if v.name != null && length(v.name) > 0 }

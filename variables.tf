@@ -15,6 +15,7 @@ Required:
 Optional:
     - delete_lambda
     - failure_retention_period
+    - kms_key_arn
     - region
     - s3_bucket
     - s3_key
@@ -46,16 +47,17 @@ EOT
     handler                  = string
     name                     = string
     runtime_version          = string
-    delete_lambda            = optional(bool)
-    failure_retention_period = optional(number)
-    region                   = optional(string)
-    s3_bucket                = optional(string)
-    s3_key                   = optional(string)
-    s3_version               = optional(string)
-    start_canary             = optional(bool)
-    success_retention_period = optional(number)
     tags                     = optional(map(string))
+    success_retention_period = optional(number)
+    start_canary             = optional(bool)
+    s3_version               = optional(string)
+    s3_key                   = optional(string)
+    region                   = optional(string)
     tags_all                 = optional(map(string))
+    kms_key_arn              = optional(string)
+    failure_retention_period = optional(number)
+    delete_lambda            = optional(bool)
+    s3_bucket                = optional(string)
     zip_file                 = optional(string)
     schedule = object({
       duration_in_seconds = optional(number)
@@ -115,6 +117,6 @@ EOT
     ])
     error_message = "must be between 1 and 455"
   }
-  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
