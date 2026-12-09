@@ -47,17 +47,17 @@ EOT
     handler                  = string
     name                     = string
     runtime_version          = string
-    tags                     = optional(map(string))
-    success_retention_period = optional(number)
-    start_canary             = optional(bool)
-    s3_version               = optional(string)
-    s3_key                   = optional(string)
-    region                   = optional(string)
-    tags_all                 = optional(map(string))
-    kms_key_arn              = optional(string)
-    failure_retention_period = optional(number)
     delete_lambda            = optional(bool)
+    failure_retention_period = optional(number)
+    kms_key_arn              = optional(string)
+    region                   = optional(string)
     s3_bucket                = optional(string)
+    s3_key                   = optional(string)
+    s3_version               = optional(string)
+    start_canary             = optional(bool)
+    success_retention_period = optional(number)
+    tags                     = optional(map(string))
+    tags_all                 = optional(map(string))
     zip_file                 = optional(string)
     schedule = object({
       duration_in_seconds = optional(number)
@@ -112,11 +112,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synthetics_canaries : (
+        v.run_config == null || (v.run_config.timeout_in_seconds == null || (v.run_config.timeout_in_seconds >= 3 && v.run_config.timeout_in_seconds <= 840))
+      )
+    ])
+    error_message = "must be between 3 and 840"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synthetics_canaries : (
         v.success_retention_period == null || (v.success_retention_period >= 1 && v.success_retention_period <= 455)
       )
     ])
     error_message = "must be between 1 and 455"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
